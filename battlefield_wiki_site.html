@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BATTLEFIELD — Энциклопедия, История и Системные Требования</title>
+    <style>
+        :root {
+            --bg-primary: #0b0d10;
+            --bg-secondary: #12161c;
+            --bg-card: #161b22;
+            --bg-hover: #1d242e;
+            --accent-orange: #ff5500;
+            --accent-cyan: #00d2ff;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --border-color: #262e38;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(255, 85, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 210, 255, 0.04) 0%, transparent 40%);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 13, 16, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo span {
+            color: var(--accent-orange);
+        }
+
+        .logo-badge {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            background: rgba(255, 85, 0, 0.15);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+        }
+
+        /* Dropdown Subcatalog */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dropdown-toggle::after {
+            content: "▾";
+            font-size: 0.8rem;
+            color: var(--accent-orange);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 240px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 2px solid var(--accent-orange);
+            padding: 0.5rem 0;
+            margin-top: 0.8rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            text-transform: none;
+            letter-spacing: 0.3px;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--bg-hover);
+            color: var(--accent-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem 4rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            border-left: 2px solid var(--accent-cyan);
+            padding-left: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            max-width: 680px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            border-left: 1px solid var(--border-color);
+            padding-left: 1rem;
+        }
+
+        .stat-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* Section Layout */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 4.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-orange);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* History Subcatalog Block */
+        .history-subcatalog {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .era-tabs {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .era-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.2s;
+        }
+
+        .era-btn:hover, .era-btn.active {
+            border-color: var(--accent-orange);
+            color: var(--text-main);
+            background: rgba(255, 85, 0, 0.1);
+        }
+
+        .era-content {
+            display: none;
+        }
+
+        .era-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .era-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
+            color: var(--accent-cyan);
+        }
+
+        .era-content p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Best Games Rating */
+        .best-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .best-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.8rem;
+            position: relative;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .best-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-2px);
+        }
+
+        .rank-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: rgba(255, 85, 0, 0.35);
+            font-family: monospace;
+        }
+
+        .best-card.top-1 {
+            border-top: 3px solid var(--accent-orange);
+        }
+
+        .best-card.top-1 .rank-badge {
+            color: var(--accent-orange);
+        }
+
+        .best-year {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            font-family: monospace;
+            margin-bottom: 0.3rem;
+        }
+
+        .best-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .best-reason {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .community-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.6rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* Wikipedia & System Requirements Controls */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem 0.9rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--accent-cyan);
+            color: var(--text-main);
+        }
+
+        /* Game Encyclopedia Cards */
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .game-entry {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s;
+        }
+
+        .game-entry:hover {
+            border-color: #3a4554;
+        }
+
+        .game-header {
+            padding: 1.4rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .game-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .game-year {
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--accent-orange);
+            font-weight: 700;
+            min-width: 45px;
+        }
+
+        .game-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .game-engine {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.25);
+            color: var(--accent-cyan);
+        }
+
+        .game-setting {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-specs-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.45rem 0.9rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .game-header:hover .toggle-specs-btn {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .game-body {
+            padding: 0 1.8rem 1.8rem;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .game-entry.open .game-body {
+            display: block;
+            padding-top: 1.4rem;
+        }
+
+        .wiki-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .wiki-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .wiki-facts div span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* System Requirements Table inside Game Card */
+        .specs-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-orange);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .specs-table th, .specs-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 0.9rem;
+            text-align: left;
+        }
+
+        .specs-table th {
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 22%;
+        }
+
+        .specs-table td {
+            background: rgba(11, 13, 16, 0.4);
+            width: 39%;
+        }
+
+        .console-note {
+            padding: 0.9rem;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent-cyan);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 3.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .author-block {
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .author-block strong {
+            color: var(--accent-orange);
+            letter-spacing: 0.5px;
+        }
+
+        .steam-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.4rem;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.88rem;
+            border-bottom: 1px dashed var(--accent-cyan);
+            padding-bottom: 2px;
+            transition: opacity 0.2s;
+        }
+
+        .steam-link:hover {
+            opacity: 0.8;
+        }
+
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+            .specs-table, .specs-table tbody, .specs-table tr, .specs-table th, .specs-table td {
+                display: block;
+                width: 100%;
+            }
+            .specs-table th {
+                border-bottom: none;
+            }
+            .footer-note {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                BATTLE<span>FIELD</span>
+                <div class="logo-badge">ARCHIVE</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#overview">Обзор</a></li>
+                    <li class="dropdown">
+                        <a href="#history-wiki" class="dropdown-toggle">История Battlefield</a>
+                        <div class="dropdown-menu">
+                            <a href="#history-wiki" onclick="selectEra('refractor')">1. Эпоха Refractor Engine (2002–2007)</a>
+                            <a href="#history-wiki" onclick="selectEra('frostbite-classic')">2. Золотой век Frostbite (2008–2016)</a>
+                            <a href="#history-wiki" onclick="selectEra('modern-era')">3. Новейшая эра (2018–2025)</a>
+                            <a href="#wiki-catalog">→ Полная Википедия всех игр</a>
+                        </div>
+                    </li>
+                    <li><a href="#best-games">Лучшие части</a></li>
+                    <li><a href="#wiki-catalog">Системные требования</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="overview">
+        <div class="hero-tag">Тактический справочник франшизы DICE &amp; EA</div>
+        <h1>Энциклопедия<br>серии Battlefield</h1>
+        <p>Минималистичный архив легендарной серии военных шутеров: от первых сражений Второй мировой на движке Refractor до масштабных современных конфликтов с разрушаемостью Frostbite.</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-num">2002–2025</div>
+                <div class="stat-label">Хронология серии</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">15+</div>
+                <div class="stat-label">Основных игр и спин-оффов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Спецификации ПК и Вики</div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- SUBCATALOG: HISTORY OF BATTLEFIELD -->
+        <section id="history-wiki">
+            <div class="section-header">
+                <div class="section-subtitle">Подкаталог // Хронология и эволюция</div>
+                <h2 class="section-title">История Battlefield</h2>
+            </div>
+
+            <div class="history-subcatalog">
+                <div class="era-tabs">
+                    <button class="era-btn active" data-era="refractor" onclick="selectEra('refractor')">Эпоха Refractor (2002–2007)</button>
+                    <button class="era-btn" data-era="frostbite-classic" onclick="selectEra('frostbite-classic')">Золотой век Frostbite (2008–2016)</button>
+                    <button class="era-btn" data-era="modern-era" onclick="selectEra('modern-era')">Современный этап (2018–2025)</button>
+                </div>
+
+                <div class="era-content active" id="era-refractor">
+                    <h3>2002–2007: Рождение формулы «Камень-ножницы-бумага»</h3>
+                    <p>Серия началась в сентябре 2002 года с выхода <strong>Battlefield 1942</strong> от шведской студии Digital Illusions CE (DICE). Вместо линейных коридорных перестрелок игра предложила огромные открытые карты на 64 игрока, режим «Захват» (Conquest) и полноценное управление наземной, морской и воздушной техникой.</p>
+                    <p>В 2005 году <strong>Battlefield 2</strong> закрепила успех, добавив систему отрядов, роль Командира, голосовой чат и ранговую прогрессию. Завершила эпоху футуристическая <strong>Battlefield 2142</strong> с культовым режимом «Титан», где игроки штурмовали летающие крепости противника.</p>
+                </div>
+
+                <div class="era-content" id="era-frostbite-classic">
+                    <h3>2008–2016: Революция разрушаемости и пик популярности</h3>
+                    <p>С выходом <strong>Battlefield: Bad Company</strong> дебютировал собственный движок <strong>Frostbite</strong>, позволивший сносить стены и здания. В 2010 году <strong>Bad Company 2</strong> довела разрушаемость до абсолюта и подарила фанатам режим «Штурм» (Rush).</p>
+                    <p>В 2011–2013 годах <strong>Battlefield 3</strong> и <strong>Battlefield 4</strong> стали эталоном современных сетевых шутеров: фотореалистичная графика на Frostbite 2/3, система Levolution (обрушение небоскрёба в Шанхае) и невероятная глубина тактики. В 2016 году <strong>Battlefield 1</strong> рискнула обратиться к Первой мировой войне и стала самой продаваемой частью серии благодаря мрачной атмосфере и режиму «Операции».</p>
+                </div>
+
+                <div class="era-content" id="era-modern-era">
+                    <h3>2018–2025: Эксперименты, масштабирование и возвращение к истокам</h3>
+                    <p><strong>Battlefield V</strong> (2018) вернулась ко Второй мировой войне с упором на командную игру, строительство укреплений и отсутствие платного Premium Pass. В 2021 году <strong>Battlefield 2042</strong> увеличила масштаб боёв до 128 игроков и заменила классические классы специалистами, что вызвало споры в сообществе и привело к масштабной переработке игры.</p>
+                    <p>В октябре 2025 года вышла <strong>Battlefield 6</strong>, в которой разработчики вернулись к классической системе из четырёх классов, современному военному сеттингу, тактической разрушаемости и динамичным боям на 64 игрока.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST PARTS BY COMMUNITY OPINION -->
+        <section id="best-games">
+            <div class="section-header">
+                <div class="section-subtitle">Выбор сообщества // Рейтинг игроков</div>
+                <h2 class="section-title">Лучшие части Battlefield по мнению игроков</h2>
+            </div>
+
+            <div class="best-grid">
+                <div class="best-card top-1">
+                    <div class="rank-badge">#01</div>
+                    <div class="best-year">2011 // FROSTBITE 2</div>
+                    <div class="best-title">Battlefield 3</div>
+                    <div class="best-reason">Абсолютный фаворит большинства фанатов. Эталонный баланс пехоты и техники, культовые карты («Операция Метро», «Граница Каспия»), превосходный звук оружия и лучшая атмосфера современного конфликта.</div>
+                    <div class="community-tags">
+                        <span class="tag">Лучшие карты</span>
+                        <span class="tag">Эталонный звук</span>
+                        <span class="tag">Идеальный баланс</span>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <div class="rank-badge">#02</div>
+                    <div class="best-year">2016 // FROSTBITE 3</div>
+                    <div class="best-title">Battlefield 1</div>
+                    <div class="best-reason">Признана самой атмосферной и кинематографичной частью. Грязь окопов Первой мировой, дирижабли-гиганты, режим «Операции» и мощнейший саундтрек сделали её самой высокооценённой игрой франшизы.</div>
+                    <div class="community-tags">
+                        <span class="tag">Атмосфера 10/10</span>
+                        <span class="tag">Режим «Операции»</span>
+                        <span class="tag">Кинематографичность</span>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <div class="rank-badge">#03</div>
+                    <div class="best-year">2013 // FROSTBITE 3</div>
+                    <div class="best-title">Battlefield 4</div>
+                    <div class="best-reason">Король песочницы и контента. После исправления стартовых ошибок стала самой долгоживущей частью серии: десятки видов оружия, кастомизация, Levolution и классические «Только в Battlefield» моменты.</div>
+                    <div class="community-tags">
+                        <span class="tag">Levolution</span>
+                        <span class="tag">Огромный арсенал</span>
+                        <span class="tag">Живой онлайн</span>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <div class="rank-badge">#04</div>
+                    <div class="best-year">2010 // FROSTBITE 1.5</div>
+                    <div class="best-title">Battlefield: Bad Company 2</div>
+                    <div class="best-reason">Любимая игра ветеранов за тотальную разрушаемость окружения, лучший в истории серии режим «Штурм» (Rush) и харизматичную сюжетную кампанию с юмором отряда «B».</div>
+                    <div class="community-tags">
+                        <span class="tag">Тотальная разрушаемость</span>
+                        <span class="tag">Лучший «Штурм»</span>
+                        <span class="tag">Культовый сюжет</span>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <div class="rank-badge">#05</div>
+                    <div class="best-year">2005 // REFRACTOR 2</div>
+                    <div class="best-title">Battlefield 2</div>
+                    <div class="best-reason">Классика тактического командного геймплея на ПК. Впервые ввела командиров, отряды, артиллерию и легендарную карту «Удар по Карканду», заложив ДНК всех последующих частей.</div>
+                    <div class="community-tags">
+                        <span class="tag">Тактика и отряды</span>
+                        <span class="tag">Strike at Karkand</span>
+                        <span class="tag">Легенда ПК</span>
+                    </div>
+                </div>
+
+                <div class="best-card">
+                    <div class="rank-badge">#06</div>
+                    <div class="best-year">2018 // FROSTBITE 3</div>
+                    <div class="best-title">Battlefield V</div>
+                    <div class="best-reason">Высоко ценится игроками за лучшую в серии физику передвижения персонажа (стрейфы, перекаты, падения на спину), отличную стрельбу без случайного разброса и систему отрядных подкреплений.</div>
+                    <div class="community-tags">
+                        <span class="tag">Лучший мувмент</span>
+                        <span class="tag">Чёткий ганплей</span>
+                        <span class="tag">Командная игра</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WIKIPEDIA & SYSTEM REQUIREMENTS OF ALL GAMES -->
+        <section id="wiki-catalog">
+            <div class="section-header">
+                <div class="section-subtitle">Подкаталог // Википедия и железо</div>
+                <h2 class="section-title">Все игры серии и системные требования</h2>
+            </div>
+
+            <div class="controls-bar">
+                <input type="text" class="search-box" id="gameSearch" placeholder="Поиск по названию, году, сеттингу или движку (например: 2011, Frostbite, Вьетнам)..." onkeyup="filterGames()">
+                <div class="filter-group">
+                    <button class="filter-btn active" onclick="setEraFilter('all', this)">Все части (16)</button>
+                    <button class="filter-btn" onclick="setEraFilter('classic', this)">2002–2007</button>
+                    <button class="filter-btn" onclick="setEraFilter('golden', this)">2008–2016</button>
+                    <button class="filter-btn" onclick="setEraFilter('modern', this)">2018–2025</button>
+                    <button class="filter-btn" onclick="toggleAllCards()">Развернуть / Свернуть все</button>
+                </div>
+            </div>
+
+            <div class="games-list" id="gamesList">
+                <!-- Games injected via JS for clean structure and instant search/filter -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="author-block">
+            <div>Создатель и автор сайта <strong>Berkut</strong></div>
+            <a href="https://steamcommunity.com/profiles/76561199807574110/" target="_blank" rel="noopener noreferrer" class="steam-link">
+                Профиль Steam: steamcommunity.com/profiles/76561199807574110
+            </a>
+        </div>
+        <div class="footer-note">
+            Battlefield Archive // Минималистичная энциклопедия серии.<br>
+            Все торговые марки принадлежат Electronic Arts и DICE.
+        </div>
+    </footer>
+
+    <script>
+        const gamesData = [
+            {
+                id: "bf1942",
+                year: "2002",
+                era: "classic",
+                title: "Battlefield 1942",
+                engine: "Refractor Engine 1",
+                setting: "Вторая мировая война",
+                platforms: "PC (Windows, macOS)",
+                players: "До 64 игроков",
+                dlc: "The Road to Rome, Secret Weapons of WWII",
+                wiki: "Дебютная игра серии от DICE, заложившая основы жанра масштабных командных шутеров с техникой. Игроки сражались на пяти театрах военных действий (Тихий океан, Европа, Северная Африка, Восточный фронт) в режиме «Захват», управляя танками, самолётами, эсминцами и даже авианосцами.",
+                specs: {
+                    min: { os: "Windows 98 / ME / 2000 / XP", cpu: "Intel Pentium III 500 МГц", ram: "128 МБ", gpu: "32 МБ с поддержкой Direct3D (GeForce 256)", disk: "1.2 ГБ" },
+                    rec: { os: "Windows XP", cpu: "Intel Pentium III 800 МГц или выше", ram: "256 МБ", gpu: "64 МБ (GeForce 3 / Radeon 8500)", disk: "1.6 ГБ" }
+                }
+            },
+            {
+                id: "bfvietnam",
+                year: "2004",
+                era: "classic",
+                title: "Battlefield Vietnam",
+                engine: "Refractor Engine 1 (модиф.)",
+                setting: "Война во Вьетнаме",
+                platforms: "PC (Windows)",
+                players: "До 64 игроков",
+                dlc: "Бесплатные контентные патчи (WWII Mod)",
+                wiki: "Вторая часть франшизы перенесла сражения в густые джунгли Юго-Восточной Азии с асимметричным балансом между армией США и силами Северного Вьетнама. Игра запомнилась возможностью включать лицензионный рок 60-х годов прямо в технике (транслировался для всех рядом) и перевозкой техники на вертолётах.",
+                specs: {
+                    min: { os: "Windows 98 / ME / 2000 / XP", cpu: "Pentium III / Athlon 933 МГц", ram: "256 МБ", gpu: "64 МБ (GeForce 3 / Radeon 8500)", disk: "1.5 ГБ" },
+                    rec: { os: "Windows XP", cpu: "Pentium 4 / Athlon XP 2.0 ГГц", ram: "512 МБ", gpu: "128 МБ (GeForce 4 Ti / Radeon 9600)", disk: "2.0 ГБ" }
+                }
+            },
+            {
+                id: "bf2",
+                year: "2005",
+                era: "classic",
+                title: "Battlefield 2",
+                engine: "Refractor Engine 2",
+                setting: "Вымышленный современный конфликт (XXI век)",
+                platforms: "PC (Windows)",
+                players: "До 64 игроков",
+                dlc: "Special Forces, Euro Force, Armored Fury",
+                wiki: "Революционная часть, перенёсшая серию в современность. Впервые появились система отрядов (Squads), роль Командира с доступом к БПЛА, сканированию и артиллерии, система званий с открытием оружия и голосовая связь. Карты Strike at Karkand и Gulf of Oman стали вечной классикой.",
+                specs: {
+                    min: { os: "Windows XP (32-bit)", cpu: "Pentium 4 / Athlon XP 1.7 ГГц", ram: "512 МБ", gpu: "128 МБ (GeForce FX 5700 / Radeon 8500)", disk: "2.3 ГБ" },
+                    rec: { os: "Windows XP", cpu: "Pentium 4 / Athlon 64 2.4 ГГц", ram: "1 ГБ", gpu: "256 МБ (GeForce 6600 / Radeon X700)", disk: "3.0 ГБ" }
+                }
+            },
+            {
+                id: "bf2mc",
+                year: "2005",
+                era: "classic",
+                title: "Battlefield 2: Modern Combat",
+                engine: "RenderWare",
+                setting: "Современный конфликт (Казахстан)",
+                platforms: "PS2, Xbox, Xbox 360",
+                players: "До 24 игроков",
+                dlc: "Не выпускались",
+                wiki: "Первая консольная игра в истории Battlefield. Несмотря на название, это самостоятельный проект с уникальной механикой «Hot Swap» в сюжетной кампании, позволяющей мгновенно переселяться в любого союзного бойца на поле боя.",
+                consoleOnly: "Игра выходила эксклюзивно на консолях PlayStation 2, Xbox и Xbox 360 (официальная ПК-версия не выпускалась)."
+            },
+            {
+                id: "bf2142",
+                year: "2006",
+                era: "classic",
+                title: "Battlefield 2142",
+                engine: "Refractor Engine 2",
+                setting: "Научная фантастика, новый ледниковый период",
+                platforms: "PC (Windows, macOS)",
+                players: "До 64 игроков",
+                dlc: "Northern Strike",
+                wiki: "Футуристический выпуск о войне Евросоюза и Паназиатской коалиции за незамёрзшие земли Земли. Главная жемчужина игры — режим «Титан», где команды захватывают ракетные шахты для снятия щитов с гигантского летающего корабля врага, а затем высаживаются на его борт для уничтожения реактора.",
+                specs: {
+                    min: { os: "Windows XP", cpu: "Pentium 4 / Athlon XP 1.7 ГГц", ram: "512 МБ", gpu: "128 МБ (GeForce 5800 / Radeon 9500)", disk: "2.2 ГБ" },
+                    rec: { os: "Windows XP / Vista", cpu: "Pentium 4 / Athlon 64 3.0 ГГц", ram: "1.5 ГБ", gpu: "256 МБ (GeForce 6800 / Radeon X800)", disk: "3.5 ГБ" }
+                }
+            },
+            {
+                id: "bfbc1",
+                year: "2008",
+                era: "golden",
+                title: "Battlefield: Bad Company",
+                engine: "Frostbite 1.0",
+                setting: "Вымышленный конфликт США и РФ",
+                platforms: "PlayStation 3, Xbox 360",
+                players: "До 24 игроков",
+                dlc: "Conquest Pack (бесплатное)",
+                wiki: "Дебют революционного движка Frostbite, подарившего серии разрушаемое окружение (разрушение стен и фасадов). Первая часть с полноценной сюжетной кампанией о четвёрке солдат штрафного отряда «B», охотящихся за золотом наёмников.",
+                consoleOnly: "Игра является консольным эксклюзивом для PlayStation 3 и Xbox 360."
+            },
+            {
+                id: "bfheroes",
+                year: "2009",
+                era: "golden",
+                title: "Battlefield Heroes",
+                engine: "Refractor Engine 2",
+                setting: "Стилизованная Вторая мировая (мультяшный стиль)",
+                platforms: "PC (Windows)",
+                players: "До 16 игроков",
+                dlc: "Регулярные сезонные обновления (серверы закрыты в 2015)",
+                wiki: "Экспериментальный условно-бесплатный шутер от третьего лица с мультяшной графикой, тремя классами (Коммандос, Солдат, Пулемётчик) и способностями героев.",
+                specs: {
+                    min: { os: "Windows XP / Vista", cpu: "Pentium 4 1.0 ГГц", ram: "512 МБ (1 ГБ для Vista)", gpu: "64 МБ с Pixel Shader 2.0", disk: "1.0 ГБ" },
+                    rec: { os: "Windows XP / Vista / 7", cpu: "Pentium 4 2.0 ГГц", ram: "1 ГБ", gpu: "128 МБ (GeForce 6600 / Radeon X600)", disk: "1.5 ГБ" }
+                }
+            },
+            {
+                id: "bf1943",
+                year: "2009",
+                era: "golden",
+                title: "Battlefield 1943",
+                engine: "Frostbite 1.5",
+                setting: "Вторая мировая война (Тихоокеанский театр)",
+                platforms: "PlayStation 3, Xbox 360",
+                players: "До 24 игроков",
+                dlc: "Не выпускались (цифровой релиз)",
+                wiki: "Цифровой ремейк классических тихоокеанских карт из Battlefield 1942 (Остров Уэйк, Гуадалканал, Иводзима, Коралловое море) на движке Frostbite с бесконечным боезапасом и упрощёнными тремя классами.",
+                consoleOnly: "Выходила только в цифровых магазинах PlayStation Network и Xbox Live Arcade (ПК-версия была отменена)."
+            },
+            {
+                id: "bfbc2",
+                year: "2010",
+                era: "golden",
+                title: "Battlefield: Bad Company 2",
+                engine: "Frostbite 1.5",
+                setting: "Современная война / Вьетнам (в DLC)",
+                platforms: "PC, PlayStation 3, Xbox 360",
+                players: "До 32 игроков (на ПК)",
+                dlc: "Battlefield: Bad Company 2 Vietnam, SPECACT, Onslaught",
+                wiki: "Культовая игра, вернувшая серию на ПК с технологией Destruction 2.0 — здания теперь можно было складывать целиком до фундамента. Эталонный режим «Штурм» (Rush), сочный звук взрывов и великолепное дополнение про войну во Вьетнаме.",
+                specs: {
+                    min: { os: "Windows XP / Vista / 7", cpu: "Core 2 Duo 2.0 ГГц", ram: "2 ГБ", gpu: "256 МБ (GeForce 7800 GT / Radeon X1900)", disk: "15 ГБ" },
+                    rec: { os: "Windows Vista / 7", cpu: "Quad-Core (Core 2 Quad / Phenom II X4)", ram: "2 ГБ", gpu: "512 МБ (GeForce GTX 260 / Radeon HD 4870)", disk: "15 ГБ" }
+                }
+            },
+            {
+                id: "bf3",
+                year: "2011",
+                era: "golden",
+                title: "Battlefield 3",
+                engine: "Frostbite 2",
+                setting: "Война на Ближнем Востоке (2014 год)",
+                platforms: "PC, PlayStation 3, Xbox 360",
+                players: "До 64 игроков (на ПК)",
+                dlc: "Back to Karkand, Close Quarters, Armored Kill, Aftermath, End Game",
+                wiki: "Технологический прорыв 2011 года на новом движке Frostbite 2. Ввела анимации солдат ANT, подавление огнём, ослепляющие тактические фонари, истребители и карты, ставшие легендами киберспорта и пабликов.",
+                specs: {
+                    min: { os: "Windows Vista / 7 (64-bit)", cpu: "Core 2 Duo 2.4 ГГц / Athlon X2 2.7 ГГц", ram: "2 ГБ", gpu: "512 МБ (GeForce 8800 GT / Radeon HD 3870)", disk: "20 ГБ" },
+                    rec: { os: "Windows 7 (64-bit)", cpu: "Quad-Core (Core i5-2500 / Phenom II X4)", ram: "4 ГБ", gpu: "1 ГБ (GeForce GTX 560 / Radeon HD 6950)", disk: "20 ГБ" }
+                }
+            },
+            {
+                id: "bf4",
+                year: "2013",
+                era: "golden",
+                title: "Battlefield 4",
+                engine: "Frostbite 3",
+                setting: "Глобальный конфликт США, РФ и Китая (2020 год)",
+                platforms: "PC, PS3, PS4, Xbox 360, Xbox One",
+                players: "До 64 игроков",
+                dlc: "China Rising, Second Assault, Naval Strike, Dragon's Teeth, Final Stand и др.",
+                wiki: "Масштабное развитие идей BF3 с системой Levolution — интерактивными событиями, меняющими геометрию карты (обрушение небоскрёба, прорыв дамбы, шторм на море). Вернула роль Командира и добавила морские сражения на катерах.",
+                specs: {
+                    min: { os: "Windows Vista SP2 / 7 (64-bit)", cpu: "Core 2 Duo 2.4 ГГц / Athlon X2 2.8 ГГц", ram: "4 ГБ", gpu: "512 МБ (GeForce 8800 GT / Radeon HD 3870)", disk: "30 ГБ" },
+                    rec: { os: "Windows 8 / 10 (64-bit)", cpu: "AMD Six-Core / Intel Quad-Core (Core i5)", ram: "8 ГБ", gpu: "3 ГБ (GeForce GTX 660 / Radeon HD 7870)", disk: "30 ГБ" }
+                }
+            },
+            {
+                id: "bfhardline",
+                year: "2015",
+                era: "golden",
+                title: "Battlefield Hardline",
+                engine: "Frostbite 3",
+                setting: "Криминальная война: полиция против грабителей",
+                platforms: "PC, PS3, PS4, Xbox 360, Xbox One",
+                players: "До 64 игроков",
+                dlc: "Criminal Activity, Robbery, Getaway, Betrayal",
+                wiki: "Спин-офф от студии Visceral Games, сменивший военную тематику на полицейские боевики. Вместо танков — маслкары, мотоциклы и полицейские вертолёты, а режимы «Ограбление» и «Угон» добавили динамики уличным перестрелкам.",
+                specs: {
+                    min: { os: "Windows Vista SP2 / 7 (64-bit)", cpu: "Intel Core i3 / Athlon II X2 2.8 ГГц", ram: "4 ГБ", gpu: "1 ГБ (GeForce GTX 260 / Radeon HD 5770)", disk: "60 ГБ" },
+                    rec: { os: "Windows 8 / 10 (64-bit)", cpu: "Intel Quad-Core i5 / AMD Six-Core", ram: "8 ГБ", gpu: "3 ГБ (GeForce GTX 760 / Radeon R9 290)", disk: "60 ГБ" }
+                }
+            },
+            {
+                id: "bf1",
+                year: "2016",
+                era: "golden",
+                title: "Battlefield 1",
+                engine: "Frostbite 3",
+                setting: "Первая мировая война (1914–1918)",
+                platforms: "PC, PlayStation 4, Xbox One",
+                players: "До 64 игроков",
+                dlc: "They Shall Not Pass, In the Name of the Tsar, Turning Tides, Apocalypse",
+                wiki: "Смелый и триумфальный переход к Первой мировой войне. Игра представила режим «Операции» (серия последовательных битв на нескольких картах), гигантов (бронепоезда, дирижабли, дредноуты), газовые атаки и штыковые атаки.",
+                specs: {
+                    min: { os: "Windows 7 / 8.1 / 10 (64-bit)", cpu: "Core i5-6600K / AMD FX-6350", ram: "8 ГБ", gpu: "2 ГБ (GeForce GTX 660 / Radeon HD 7850)", disk: "50 ГБ" },
+                    rec: { os: "Windows 10 (64-bit)", cpu: "Core i7-4790 / AMD FX-8350", ram: "16 ГБ", gpu: "3–4 ГБ (GeForce GTX 1060 / Radeon RX 480)", disk: "50 ГБ" }
+                }
+            },
+            {
+                id: "bfv",
+                year: "2018",
+                era: "modern",
+                title: "Battlefield V",
+                engine: "Frostbite 3",
+                setting: "Вторая мировая война",
+                platforms: "PC, PlayStation 4, Xbox One",
+                players: "До 64 игроков",
+                dlc: "Бесплатная сервисная модель «Ход войны» (Tides of War)",
+                wiki: "Возвращение ко Второй мировой войне с акцентом на малоизвестные сражения, а позже — Тихоокеанский фронт (Иводзима). Игра получила продвинутую систему передвижения, строительство фортификаций, отсутствие случайного разброса пуль и королевскую битву «Огненный шторм».",
+                specs: {
+                    min: { os: "Windows 7 / 8.1 / 10 (64-bit)", cpu: "Core i5-6600K / AMD FX-8350", ram: "8 ГБ", gpu: "2 ГБ (GeForce GTX 1050 / GTX 660 / RX 560)", disk: "50 ГБ" },
+                    rec: { os: "Windows 10 (64-bit)", cpu: "Core i7-4790 / AMD Ryzen 3 1300X", ram: "12 ГБ", gpu: "6–8 ГБ (GeForce GTX 1060 / Radeon RX 580)", disk: "50 ГБ" }
+                }
+            },
+            {
+                id: "bf2042",
+                year: "2021",
+                era: "modern",
+                title: "Battlefield 2042",
+                engine: "Frostbite Engine",
+                setting: "Климатический кризис и война будущего (2042 год)",
+                platforms: "PC, PS4, PS5, Xbox One, Xbox Series X/S",
+                players: "До 128 игроков (ПК и новое поколение)",
+                dlc: "7 сезонов (бесплатные карты и оружие) + режим Portal",
+                wiki: "Амбициозная часть с матчами на 128 игроков, динамическими торнадо и конструктором режимов Battlefield Portal (объединившим карты из BF1942, BC2 и BF3). После сложного запуска разработчики вернули систему классов и переработали все стартовые карты.",
+                specs: {
+                    min: { os: "Windows 10 (64-bit)", cpu: "Core i5-6600K / AMD Ryzen 5 1600", ram: "8 ГБ", gpu: "4 ГБ (GeForce GTX 1050 Ti / Radeon RX 560)", disk: "100 ГБ" },
+                    rec: { os: "Windows 10 / 11 (64-bit)", cpu: "Core i7-4790 / AMD Ryzen 5 3600", ram: "16 ГБ", gpu: "6–8 ГБ (GeForce RTX 2060 / Radeon RX 5600 XT)", disk: "100 ГБ (рекомендуется SSD)" }
+                }
+            },
+            {
+                id: "bf6",
+                year: "2025",
+                era: "modern",
+                title: "Battlefield 6",
+                engine: "Frostbite Engine (новое поколение)",
+                setting: "Современный геополитический конфликт (конец 2020-х)",
+                platforms: "PC, PlayStation 5, Xbox Series X/S",
+                players: "До 64 игроков",
+                dlc: "Сезонная поддержка, режим Redsec",
+                wiki: "Новейшая часть франшизы, вышедшая в октябре 2025 года. Разработчики отказались от специалистов в пользу классических четырёх классов (Штурмовик, Инженер, Поддержка, Разведчик), вернули тактическую разрушаемость зданий и сделали ставку на плотные, кинематографичные бои на 64 игрока.",
+                specs: {
+                    min: { os: "Windows 10 / 11 (64-bit, TPM 2.0 + Secure Boot)", cpu: "Core i5-8400 / AMD Ryzen 5 2600", ram: "16 ГБ", gpu: "6 ГБ (GeForce RTX 2060 / Radeon RX 5600 XT / Intel Arc A380)", disk: "55 ГБ (DirectX 12)" },
+                    rec: { os: "Windows 11 (64-bit, TPM 2.0 + Secure Boot)", cpu: "Core i7-10700K / AMD Ryzen 7 3700X", ram: "16 ГБ", gpu: "8 ГБ (GeForce RTX 3060 Ti / Radeon RX 6700 XT / Intel Arc B580)", disk: "80 ГБ SSD (DirectX 12)" }
+                }
+            }
+        ];
+
+        let currentEraFilter = "all";
+        let allExpanded = false;
+
+        function renderGames() {
+            const list = document.getElementById("gamesList");
+            const searchQuery = document.getElementById("gameSearch").value.toLowerCase().trim();
+            list.innerHTML = "";
+
+            const filtered = gamesData.filter(game => {
+                const matchesEra = currentEraFilter === "all" || game.era === currentEraFilter;
+                const matchesText = 
+                    game.title.toLowerCase().includes(searchQuery) ||
+                    game.year.includes(searchQuery) ||
+                    game.setting.toLowerCase().includes(searchQuery) ||
+                    game.engine.toLowerCase().includes(searchQuery) ||
+                    game.wiki.toLowerCase().includes(searchQuery);
+                return matchesEra && matchesText;
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="console-note">По вашему запросу игр не найдено. Попробуйте изменить фильтр или поисковый запрос.</div>`;
+                return;
+            }
+
+            filtered.forEach((game, index) => {
+                const entry = document.createElement("div");
+                entry.className = "game-entry" + (allExpanded || index === 0 ? " open" : "");
+                entry.id = game.id;
+
+                let specsHTML = "";
+                if (game.consoleOnly) {
+                    specsHTML = `<div class="console-note"><strong>Платформенное примечание:</strong> ${game.consoleOnly}</div>`;
+                } else {
+                    specsHTML = `
+                        <div class="specs-title">Системные требования (ПК)</div>
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Компонент</th>
+                                    <th>Минимальные</th>
+                                    <th>Рекомендуемые</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>ОС</th>
+                                    <td>${game.specs.min.os}</td>
+                                    <td>${game.specs.rec.os}</td>
+                                </tr>
+                                <tr>
+                                    <th>Процессор (CPU)</th>
+                                    <td>${game.specs.min.cpu}</td>
+                                    <td>${game.specs.rec.cpu}</td>
+                                </tr>
+                                <tr>
+                                    <th>Оперативная память</th>
+                                    <td>${game.specs.min.ram}</td>
+                                    <td>${game.specs.rec.ram}</td>
+                                </tr>
+                                <tr>
+                                    <th>Видеокарта (GPU)</th>
+                                    <td>${game.specs.min.gpu}</td>
+                                    <td>${game.specs.rec.gpu}</td>
+                                </tr>
+                                <tr>
+                                    <th>Место на диске</th>
+                                    <td>${game.specs.min.disk}</td>
+                                    <td>${game.specs.rec.disk}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                }
+
+                entry.innerHTML = `
+                    <div class="game-header" onclick="toggleCard(this)">
+                        <div class="game-meta-left">
+                            <span class="game-year">${game.year}</span>
+                            <span class="game-name">${game.title}</span>
+                            <span class="game-engine">${game.engine}</span>
+                            <span class="game-setting">// ${game.setting}</span>
+                        </div>
+                        <button class="toggle-specs-btn" type="button">Вики и требования ▾</button>
+                    </div>
+                    <div class="game-body">
+                        <p class="wiki-text">${game.wiki}</p>
+                        <div class="wiki-facts">
+                            <div><span>Платформы</span>${game.platforms}</div>
+                            <div><span>Масштаб боёв</span>${game.players}</div>
+                            <div><span>Дополнения / DLC</span>${game.dlc}</div>
+                        </div>
+                        ${specsHTML}
+                    </div>
+                `;
+                list.appendChild(entry);
+            });
+        }
+
+        function toggleCard(headerEl) {
+            const card = headerEl.parentElement;
+            card.classList.toggle("open");
+        }
+
+        function toggleAllCards() {
+            allExpanded = !allExpanded;
+            document.querySelectorAll(".game-entry").forEach(card => {
+                if (allExpanded) {
+                    card.classList.add("open");
+                } else {
+                    card.classList.remove("open");
+                }
+            });
+        }
+
+        function setEraFilter(era, btn) {
+            currentEraFilter = era;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            renderGames();
+        }
+
+        function filterGames() {
+            renderGames();
+        }
+
+        function selectEra(eraKey) {
+            document.querySelectorAll(".era-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-era") === eraKey);
+            });
+            document.querySelectorAll(".era-content").forEach(content => {
+                content.classList.toggle("active", content.id === "era-" + eraKey);
+            });
+        }
+
+        renderGames();
+    </script>
+</body>
+</html>
